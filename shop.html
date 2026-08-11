@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Collection — LUXORA Premium E-Commerce</title>
+  <meta name="description" content="Explore LUXORA's curated collection of luxury fashion, timepieces, leather bags, footwear, jackets, and accessories. Filter and search with instant response.">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar solid" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-text">LUX<span>ORA</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active">Shop</a>
+        <div class="nav-item-dropdown">
+          <a href="shop.html" class="nav-link">Categories ▾</a>
+          <div class="nav-dropdown">
+            <a href="shop.html?category=T-Shirts" class="nav-dropdown-item">T-Shirts</a>
+            <a href="shop.html?category=Shoes" class="nav-dropdown-item">Shoes</a>
+            <a href="shop.html?category=Bags" class="nav-dropdown-item">Bags</a>
+            <a href="shop.html?category=Watches" class="nav-dropdown-item">Watches</a>
+            <a href="shop.html?category=Jackets" class="nav-dropdown-item">Jackets</a>
+            <a href="shop.html?category=Accessories" class="nav-dropdown-item">Accessories</a>
+          </div>
+        </div>
+        <a href="shop.html?sort=newest" class="nav-link">New Arrivals</a>
+        <a href="shop.html?sort=popular" class="nav-link">Best Sellers</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-search-container">
+          <div class="nav-search-wrap" id="navSearchWrap">
+            <input type="text" class="nav-search-input" id="navSearchInput" placeholder="Search luxury products..." autocomplete="off">
+            <button class="nav-search-clear" id="navSearchClear">&times;</button>
+          </div>
+          <div class="nav-search-results" id="navSearchResults"></div>
+        </div>
+        <button class="nav-action-btn" id="navSearchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+
+        <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span class="nav-counter nav-wishlist-counter" style="display:none">0</span>
+        </a>
+
+        <button class="nav-action-btn nav-action-cart" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="nav-counter nav-cart-counter" style="display:none">0</span>
+        </button>
+
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop Collection</a>
+      <a href="shop.html?category=T-Shirts" class="mobile-nav-link">T-Shirts</a>
+      <a href="shop.html?category=Shoes" class="mobile-nav-link">Shoes</a>
+      <a href="shop.html?category=Bags" class="mobile-nav-link">Bags</a>
+      <a href="shop.html?category=Watches" class="mobile-nav-link">Watches</a>
+      <a href="shop.html?category=Jackets" class="mobile-nav-link">Jackets</a>
+      <a href="shop.html?category=Accessories" class="mobile-nav-link">Accessories</a>
+      <a href="wishlist.html" class="mobile-nav-link">My Wishlist</a>
+      <a href="cart.html" class="mobile-nav-link">Shopping Cart</a>
+    </div>
+  </div>
+
+  <!-- Shop Header -->
+  <section class="shop-hero">
+    <div class="shop-hero-inner">
+      <span class="shop-hero-label">CATALOGUE</span>
+      <h1 class="shop-hero-title">The Complete Collection</h1>
+      <p class="shop-hero-subtitle">Curated modern essentials spanning 6 distinct categories.</p>
+    </div>
+  </section>
+
+  <!-- Main Shop Layout -->
+  <div class="shop-layout">
+    
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle-btn" id="sidebarToggleBtn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+      Filter Products
+    </button>
+
+    <!-- Sidebar Filters -->
+    <aside class="shop-sidebar" id="shopSidebar">
+      
+      <!-- Category Filter -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">
+          <span>Category</span>
+        </div>
+        <div class="filter-option" data-filter="category" data-value="All">
+          <div class="filter-checkbox checked"></div>
+          <span class="filter-label">All Categories</span>
+          <span class="filter-count">36</span>
+        </div>
+        <div class="filter-option" data-filter="category" data-value="T-Shirts">
+          <div class="filter-checkbox"></div>
+          <span class="filter-label">T-Shirts</span>
+          <span class="filter-count">6</span>
+        </div>
+        <div class="filter-option" data-filter="category" data-value="Shoes">
+          <div class="filter-checkbox"></div>
+          <span class="filter-label">Shoes</span>
+          <span class="filter-count">7</span>
+        </div>
+        <div class="filter-option" data-filter="category" data-value="Bags">
+          <div class="filter-checkbox"></div>
+          <span class="filter-label">Bags</span>
+          <span class="filter-count">6</span>
+        </div>
+        <div class="filter-option" data-filter="category" data-value="Watches">
+          <div class="filter-checkbox"></div>
+          <span class="filter-label">Watches</span>
+          <span class="filter-count">6</span>
+        </div>
+        <div class="filter-option" data-filter="category" data-value="Jackets">
+          <div class="filter-checkbox"></div>
+          <span class="filter-label">Jackets</span>
+          <span class="filter-count">5</span>
+        </div>
+        <div class="filter-option" data-filter="category" data-value="Accessories">
+          <div class="filter-checkbox"></div>
+          <span class="filter-label">Accessories</span>
+          <span class="filter-count">6</span>
+        </div>
+      </div>
+
+      <!-- Price Range Filter -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">
+          <span>Max Price</span>
+        </div>
+        <div class="price-range-wrap">
+          <div class="price-range-display">
+            <span>$0</span>
+            <span id="priceRangeVal" style="font-weight:700;color:var(--c-gold)">$2000</span>
+          </div>
+          <input type="range" class="price-range-slider" id="priceRangeSlider" min="50" max="2000" step="50" value="2000">
+        </div>
+      </div>
+
+      <!-- Rating Filter -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">
+          <span>Minimum Rating</span>
+        </div>
+        <div class="filter-option" data-filter="rating" data-value="4.8">
+          <span class="filter-label" style="color:var(--c-gold)">★★★★★ (4.8+)</span>
+        </div>
+        <div class="filter-option" data-filter="rating" data-value="4.5">
+          <span class="filter-label" style="color:var(--c-gold)">★★★★☆ (4.5+)</span>
+        </div>
+      </div>
+
+      <!-- Clear Button -->
+      <button class="btn btn-outline btn-sm w-full mt-4" id="clearSidebarFilters">RESET ALL FILTERS</button>
+
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="shop-main">
+      
+      <!-- Toolbar -->
+      <div class="shop-toolbar">
+        <div class="shop-search-wrap">
+          <input type="text" class="shop-search-input" id="shopSearchInput" placeholder="Filter by product name, brand, material...">
+          <span class="shop-search-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </span>
+        </div>
+
+        <div class="shop-toolbar-right">
+          <span class="shop-count" id="shopProductCount">Showing 36 products</span>
+          
+          <!-- Sorting Select -->
+          <select class="sort-select" id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="newest">Newest Arrivals</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="popular">Most Popular</option>
+          </select>
+
+          <!-- Grid/List View Toggle -->
+          <div class="view-toggle">
+            <button class="view-btn active" id="viewGridBtn" aria-label="Grid View">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" id="viewListBtn" aria-label="List View">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filters Tag Container -->
+      <div class="active-filters" id="activeFilterTags"></div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="shopProductGrid">
+        <!-- Rendered via JS -->
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Quick View Modal Container -->
+  <div class="modal-container" id="quickViewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Quick View</h3>
+        <button class="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer Overlay & Container -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">Shopping Bag <span class="cart-drawer-count nav-cart-counter">0</span></h3>
+      <button class="cart-drawer-close" aria-label="Close cart drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-footer" id="cartDrawerFooter">
+      <div class="cart-drawer-total">
+        <span class="cart-drawer-total-label">Subtotal</span>
+        <span class="cart-drawer-total-price">$0</span>
+      </div>
+      <div class="cart-drawer-buttons">
+        <a href="cart.html" class="btn btn-outline btn-lg w-full">View Cart</a>
+        <a href="cart.html" class="btn btn-primary btn-lg w-full">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 LUXORA Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
